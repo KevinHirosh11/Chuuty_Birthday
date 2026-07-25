@@ -16,9 +16,14 @@ body {
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #1a0533, #2d1b4e, #1a1a3e, #0d2137);
-  background-size: 400% 400%;
-  animation: gradientShift 12s ease infinite;
   min-height: 100vh;
+}
+
+@media (min-width: 769px) {
+  body {
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+  }
 }
 
 @keyframes gradientShift {

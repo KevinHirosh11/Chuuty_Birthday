@@ -9,7 +9,16 @@
   let isMuted = false;
   let masterGain = null;
   let melodyInterval = null;
-  let animationId = null;
+  let confettiAnimId = null;
+  let sparkleAnimId = null;
+  let fireworksActive = false;
+  let fireworksAnimId = null;
+  let fireworksList = [];
+  let particleList = [];
+  let sharedNoiseBuffer = null;
+
+  // Simple mobile detection
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
 
   const IMAGES = [
     'images/IMG-20250627-WA0009.jpg',
@@ -59,7 +68,8 @@
 
   function createBalloons() {
     const c = document.getElementById('balloonContainer');
-    for (let i = 0; i < 15; i++) {
+    const count = isMobile ? 6 : 15;
+    for (let i = 0; i < count; i++) {
       const b = document.createElement('div');
       b.className = 'balloon';
       const color = BALLOON_COLORS[i % BALLOON_COLORS.length];
@@ -81,7 +91,8 @@
 
   function createDecors() {
     const c = document.getElementById('decorContainer');
-    for (let i = 0; i < 18; i++) {
+    const count = isMobile ? 6 : 18;
+    for (let i = 0; i < count; i++) {
       const d = document.createElement('div');
       d.className = 'decor';
       d.textContent = DECOR_SYMBOLS[i % DECOR_SYMBOLS.length];
@@ -99,7 +110,8 @@
     canvas.height = window.innerHeight;
     const colors = ['#FFD700','#FF69B4','#FF6B6B','#A66CFF','#4ECDC4','#FFE66D','#E74C3C','#2ECC71','#F39C12','#00BCD4','#E91E63'];
     const particles = [];
-    for (let i = 0; i < 200; i++) {
+    const pCount = isMobile ? 60 : 200;
+    for (let i = 0; i < pCount; i++) {
       const burst = Math.random()>0.5?'center':'top';
       particles.push({
         x: burst==='center'?canvas.width/2+(Math.random()-0.5)*canvas.width*0.6:Math.random()*canvas.width,
@@ -141,10 +153,10 @@
           ctx.restore();
         }
       }
-      if (alive&&elapsed<duration) animationId = requestAnimationFrame(animate);
+      if (alive&&elapsed<duration) confettiAnimId = requestAnimationFrame(animate);
       else ctx.clearRect(0,0,canvas.width,canvas.height);
     }
-    if (animationId) cancelAnimationFrame(animationId);
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
     animate();
   }
 
@@ -156,7 +168,8 @@
     resize();
     window.addEventListener('resize', resize);
     const particles = [];
-    for (let i = 0; i < 50; i++) {
+    const pCount = isMobile ? 15 : 50;
+    for (let i = 0; i < pCount; i++) {
       particles.push({
         x: Math.random()*w,
         y: Math.random()*h,
@@ -190,7 +203,7 @@
           ctx.fill();
         }
       }
-      animationId = requestAnimationFrame(animate);
+      sparkleAnimId = requestAnimationFrame(animate);
     }
     animate();
   }
@@ -216,16 +229,18 @@
     boomOsc.start(now);
     boomOsc.stop(now + 1.2);
 
-    // High frequency sizzle/sparkle noise using generated buffer
+    // High frequency sizzle/sparkle noise using pre-generated or shared buffer
     try {
-      const bufferSize = audioCtx.sampleRate * 0.6; // 0.6 seconds of noise
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
+      if (!sharedNoiseBuffer) {
+        const bufferSize = audioCtx.sampleRate * 0.6; // 0.6 seconds of noise
+        sharedNoiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = sharedNoiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
       }
       const noiseSource = audioCtx.createBufferSource();
-      noiseSource.buffer = buffer;
+      noiseSource.buffer = sharedNoiseBuffer;
       
       const filter = audioCtx.createBiquadFilter();
       filter.type = 'bandpass';
@@ -387,7 +402,7 @@
       // Generate a classic parametric heart shape:
       // x = 16 * sin^3(t)
       // y = 13 * cos(t) - 5 * cos(2t) - 2 * cos(3t) - cos(4t)
-      const particleCount = 200;
+      const particleCount = isMobile ? 80 : 200;
       for (let i = 0; i < particleCount; i++) {
         const t = (i / particleCount) * Math.PI * 2;
         const heartX = 16 * Math.pow(Math.sin(t), 3);
@@ -403,7 +418,7 @@
         particleList.push(new FireworkParticle(x, y, vx, vy, color, true, heartX, heartY));
       }
     } else {
-      const particleCount = 70;
+      const particleCount = isMobile ? 30 : 70;
       const hue = Math.random() * 360;
       const color = `hsl(${hue}, 100%, 55%)`;
       for (let i = 0; i < particleCount; i++) {
