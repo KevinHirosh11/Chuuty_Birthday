@@ -1,0 +1,123 @@
+[debug] [2026-07-25T13:53:46.670Z] ----------------------------------------------------------------------
+[debug] [2026-07-25T13:53:46.672Z] Command:       D:\React\node.exe C:\Users\DELL\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2026-07-25T13:53:46.673Z] CLI Version:   15.24.0
+[debug] [2026-07-25T13:53:46.673Z] Platform:      win32
+[debug] [2026-07-25T13:53:46.673Z] Node Version:  v22.17.0
+[debug] [2026-07-25T13:53:46.674Z] Detected Agent: open_code
+[debug] [2026-07-25T13:53:46.674Z] Time:          Sat Jul 25 2026 19:23:46 GMT+0530 (India Standard Time)
+[debug] [2026-07-25T13:53:46.674Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-07-25T13:54:31.134Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-07-25T13:54:31.134Z] > authorizing via signed-in user (kevinhirosh8@gmail.com)
+[debug] [2026-07-25T13:54:31.134Z] [iam] checking project chuuty-birthday for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-07-25T13:54:31.149Z] Checked if tokens are valid: false, expires at: 1784913747332
+[debug] [2026-07-25T13:54:31.149Z] Checked if tokens are valid: false, expires at: 1784913747332
+[debug] [2026-07-25T13:54:31.150Z] > refreshing access token with scopes: []
+[debug] [2026-07-25T13:54:31.153Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-07-25T13:54:31.153Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-07-25T13:54:32.044Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-07-25T13:54:32.045Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-07-25T13:54:32.148Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/chuuty-birthday:testIamPermissions [none]
+[debug] [2026-07-25T13:54:32.149Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/chuuty-birthday:testIamPermissions  x-goog-user-project=chuuty-birthday
+[debug] [2026-07-25T13:54:32.149Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/chuuty-birthday:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-07-25T13:54:33.754Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/chuuty-birthday:testIamPermissions 200
+[debug] [2026-07-25T13:54:33.755Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/chuuty-birthday:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-07-25T13:54:33.757Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:33.757Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:33.758Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/chuuty-birthday [none]
+[debug] [2026-07-25T13:54:34.754Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/chuuty-birthday 200
+[debug] [2026-07-25T13:54:34.754Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/chuuty-birthday {"projectId":"chuuty-birthday","projectNumber":"407033009861","displayName":"chuuty Birthday","name":"projects/chuuty-birthday","resources":{"hostingSite":"chuuty-birthday"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_27eef6bb-a790-43c8-a28a-85b092fe922a"}
+[info] 
+[info] === Deploying to 'chuuty-birthday'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-07-25T13:54:34.769Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:34.769Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:34.770Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/chuuty-birthday/sites/chuuty-birthday [none]
+[debug] [2026-07-25T13:54:36.004Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/chuuty-birthday/sites/chuuty-birthday 200
+[debug] [2026-07-25T13:54:36.005Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/chuuty-birthday/sites/chuuty-birthday {"name":"projects/chuuty-birthday/sites/chuuty-birthday","defaultUrl":"https://chuuty-birthday.web.app","type":"DEFAULT_SITE"}
+[debug] [2026-07-25T13:54:36.009Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:36.009Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:36.010Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions [none]
+[debug] [2026-07-25T13:54:36.011Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-07-25T13:54:37.312Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions 200
+[debug] [2026-07-25T13:54:37.312Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions {"name":"projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[chuuty-birthday]: beginning deploy... 
+[info] i  hosting[chuuty-birthday]: found 11 files in public 
+[debug] [2026-07-25T13:54:37.332Z] [hosting] uploading with 200 concurrency
+[debug] [2026-07-25T13:54:37.364Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:37.364Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:37.377Z] [hosting] hash cache [cHVibGlj] stored for 11 files
+[debug] [2026-07-25T13:54:37.378Z] [hosting][hash queue][FINAL] {"max":7,"min":0,"avg":1.7272727272727273,"active":0,"complete":11,"success":11,"errored":0,"retried":0,"total":11,"elapsed":23}
+[debug] [2026-07-25T13:54:37.378Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6:populateFiles [none]
+[debug] [2026-07-25T13:54:37.378Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6:populateFiles {"files":{"/images/WhatsApp Image 2026-01-03 at 13.09.28 (2).jpeg":"c0c61729f0b703e4d707506ceae606c2fe0ceac8b6a6cb1f66a35d59747b1bf2","/images/Snapchat-800912278.jpg":"627e5ba7138d1f8d057a42ebe10fcf0ae69bf11973fa9e0d761ac46051e130af","/images/IMG-20260510-WA0041.jpg":"fd8bba7f4f6c25df64ae5f536ede693ef07294d9e1704950be2095ae36ffb395","/images/IMG-20260510-WA0040.jpg":"6d7fc02587db0dc4023b2313427caa4a58b933ce3e23230310e545fe5df0d5c3","/images/IMG-20260329-WA0012.jpg":"ffba8fd8d06574c1ceff1e56cd280c1ae87fd3409b87a7c9717597d3c8924bcb","/images/IMG-20260308-WA0065 (3) (1).jpg":"5ecd82d71d7afa3d2a5a85c340ead7cd609a384aee9b2b9aa14d7fa246008d3b","/images/IMG-20260308-WA0060.jpg":"15b70812ff02c523b166d659434e0adcabcee098fe4acb3d4c3361d717552b83","/images/IMG-20250627-WA0009.jpg":"69e97d6d04649ae31ac53b1e6172723ddcd16a3ff6c2712cbffee20c7d39238c","/index.html":"5522ddfffd9422937d02de92a289d7fd1db773ed394d966bd04e1a029b2a650a","/css/styles.css":"33865884d276f177717e035d038d483f1ab45c3484c7750c98e904b6c1a2e3e1","/js/script.js":"be52c5e364d8ee3dc1f249eb821cdec950ed5fb1795e414bc18041efb63a3627"}}
+[debug] [2026-07-25T13:54:38.499Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6:populateFiles 200
+[debug] [2026-07-25T13:54:38.500Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6:populateFiles {"uploadRequiredHashes":["33865884d276f177717e035d038d483f1ab45c3484c7750c98e904b6c1a2e3e1","be52c5e364d8ee3dc1f249eb821cdec950ed5fb1795e414bc18041efb63a3627","5522ddfffd9422937d02de92a289d7fd1db773ed394d966bd04e1a029b2a650a"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files"}
+[debug] [2026-07-25T13:54:38.502Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:38.502Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:38.505Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:38.505Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:38.506Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:38.506Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:38.507Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/33865884d276f177717e035d038d483f1ab45c3484c7750c98e904b6c1a2e3e1 [none]
+[debug] [2026-07-25T13:54:38.507Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/33865884d276f177717e035d038d483f1ab45c3484c7750c98e904b6c1a2e3e1 [stream]
+[debug] [2026-07-25T13:54:38.510Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/be52c5e364d8ee3dc1f249eb821cdec950ed5fb1795e414bc18041efb63a3627 [none]
+[debug] [2026-07-25T13:54:38.510Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/be52c5e364d8ee3dc1f249eb821cdec950ed5fb1795e414bc18041efb63a3627 [stream]
+[debug] [2026-07-25T13:54:38.513Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/5522ddfffd9422937d02de92a289d7fd1db773ed394d966bd04e1a029b2a650a [none]
+[debug] [2026-07-25T13:54:38.514Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/5522ddfffd9422937d02de92a289d7fd1db773ed394d966bd04e1a029b2a650a [stream]
+[debug] [2026-07-25T13:54:38.524Z] [hosting][populate queue][FINAL] {"max":1142,"min":1142,"avg":1142,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1160}
+[debug] [2026-07-25T13:54:38.524Z] [hosting] uploads queued: 3
+[info] i  hosting: uploading new files [0/3] (0%) 
+[debug] [2026-07-25T13:54:40.744Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/5522ddfffd9422937d02de92a289d7fd1db773ed394d966bd04e1a029b2a650a 200
+[debug] [2026-07-25T13:54:40.745Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/5522ddfffd9422937d02de92a289d7fd1db773ed394d966bd04e1a029b2a650a [stream]
+[debug] [2026-07-25T13:54:40.831Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/33865884d276f177717e035d038d483f1ab45c3484c7750c98e904b6c1a2e3e1 200
+[debug] [2026-07-25T13:54:40.831Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/33865884d276f177717e035d038d483f1ab45c3484c7750c98e904b6c1a2e3e1 [stream]
+[debug] [2026-07-25T13:54:40.992Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/be52c5e364d8ee3dc1f249eb821cdec950ed5fb1795e414bc18041efb63a3627 200
+[debug] [2026-07-25T13:54:40.992Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6/files/be52c5e364d8ee3dc1f249eb821cdec950ed5fb1795e414bc18041efb63a3627 [stream]
+[debug] [2026-07-25T13:54:40.993Z] [hosting][upload queue][FINAL] {"max":2490,"min":2240,"avg":2354,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":2493}
+[info] i  hosting: upload complete 
+[info] +  hosting[chuuty-birthday]: file upload complete 
+[debug] [2026-07-25T13:54:40.994Z] [hosting] deploy completed after 3679ms
+[debug] [2026-07-25T13:54:40.995Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "site": "chuuty-birthday"
+    },
+    "version": "projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6"
+  }
+]
+[info] i  hosting[chuuty-birthday]: finalizing version... 
+[debug] [2026-07-25T13:54:40.998Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:40.999Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:40.999Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6 updateMask=status%2Cconfig
+[debug] [2026-07-25T13:54:41.000Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]}}
+[debug] [2026-07-25T13:54:41.784Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6 200
+[debug] [2026-07-25T13:54:41.785Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6 {"name":"projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-25T13:54:36.586647Z","createUser":{"email":"kevinhirosh8@gmail.com"},"finalizeTime":"2026-07-25T13:54:41.490299Z","finalizeUser":{"email":"kevinhirosh8@gmail.com"}}
+[debug] [2026-07-25T13:54:41.785Z] [hosting] finalized version for chuuty-birthday:[object Object]
+[info] +  hosting[chuuty-birthday]: version finalized 
+[info] i  hosting[chuuty-birthday]: releasing new version... 
+[debug] [2026-07-25T13:54:41.786Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:41.787Z] Checked if tokens are valid: true, expires at: 1784991271046
+[debug] [2026-07-25T13:54:41.787Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/channels/live/releases versionName=projects%2F407033009861%2Fsites%2Fchuuty-birthday%2Fversions%2F81ca95d5bc5a7ce6
+[debug] [2026-07-25T13:54:41.787Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/channels/live/releases {}
+[debug] [2026-07-25T13:54:42.781Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/channels/live/releases 200
+[debug] [2026-07-25T13:54:42.781Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/chuuty-birthday/channels/live/releases {"name":"projects/407033009861/sites/chuuty-birthday/channels/live/releases/1784987681785000","version":{"name":"projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-25T13:54:36.586647Z","createUser":{"email":"kevinhirosh8@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocI9erdCV8N4ec1L38UBgxCTH-yEBv8IYaw8vzAUUpAJJTrsk-wD"},"finalizeTime":"2026-07-25T13:54:41.490299Z","finalizeUser":{"email":"kevinhirosh8@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocI9erdCV8N4ec1L38UBgxCTH-yEBv8IYaw8vzAUUpAJJTrsk-wD"}},"type":"DEPLOY","releaseTime":"2026-07-25T13:54:41.785Z","releaseUser":{"email":"kevinhirosh8@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocI9erdCV8N4ec1L38UBgxCTH-yEBv8IYaw8vzAUUpAJJTrsk-wD"}}
+[debug] [2026-07-25T13:54:42.781Z] [hosting] release: {"name":"projects/407033009861/sites/chuuty-birthday/channels/live/releases/1784987681785000","version":{"name":"projects/407033009861/sites/chuuty-birthday/versions/81ca95d5bc5a7ce6","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-07-25T13:54:36.586647Z","createUser":{"email":"kevinhirosh8@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocI9erdCV8N4ec1L38UBgxCTH-yEBv8IYaw8vzAUUpAJJTrsk-wD"},"finalizeTime":"2026-07-25T13:54:41.490299Z","finalizeUser":{"email":"kevinhirosh8@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocI9erdCV8N4ec1L38UBgxCTH-yEBv8IYaw8vzAUUpAJJTrsk-wD"}},"type":"DEPLOY","releaseTime":"2026-07-25T13:54:41.785Z","releaseUser":{"email":"kevinhirosh8@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocI9erdCV8N4ec1L38UBgxCTH-yEBv8IYaw8vzAUUpAJJTrsk-wD"}}
+[info] +  hosting[chuuty-birthday]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/chuuty-birthday/overview
+[info] Hosting URL: https://chuuty-birthday.web.app

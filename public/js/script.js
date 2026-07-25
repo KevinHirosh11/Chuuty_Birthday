@@ -28,6 +28,30 @@
   let galleryBtn = document.getElementById('galleryBtn');
   let galleryGrid = document.getElementById('galleryGrid');
 
+  // Slideshow and Fireworks Elements
+  const slideshowModal = document.getElementById('slideshowModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const slideshowContainer = document.getElementById('slideshowContainer');
+  const fireworksCanvas = document.getElementById('fireworksCanvas');
+  const finalHeartMessage = document.getElementById('finalHeartMessage');
+
+  let slideshowTimeout = null;
+  let fireworksActive = false;
+  let fireworksAnimId = null;
+  let fireworksList = [];
+  let particleList = [];
+
+  const CAPTIONS = [
+    'Pure Joy ✨',
+    'Smiling Bright 🌟',
+    'Beautiful Memories 💖',
+    'Lovely Moments 💕',
+    'Sweetest Smile 😍',
+    'Simply Beautiful 🌸',
+    'Magical Times ✨',
+    'Always Adorable ❤️'
+  ];
+
   function lighten(hex, p) {
     const n = parseInt(hex.replace('#',''),16);
     return 'rgb('+Math.min(255,(n>>16)+p)+','+Math.min(255,((n>>8)&0xFF)+p)+','+Math.min(255,(n&0xFF)+p)+')';
@@ -169,6 +193,400 @@
       animationId = requestAnimationFrame(animate);
     }
     animate();
+  }
+
+  // Synth / SFX Sound Helper using existing AudioContext
+  function playBoomSound(isHeart) {
+    if (!audioCtx || isMuted) return;
+    const now = audioCtx.currentTime;
+    
+    // Low frequency explosion boom
+    const boomOsc = audioCtx.createOscillator();
+    const boomGain = audioCtx.createGain();
+    boomOsc.type = 'sine';
+    boomOsc.frequency.setValueAtTime(isHeart ? 90 : 120, now);
+    boomOsc.frequency.exponentialRampToValueAtTime(10, now + 1.2);
+    
+    boomGain.gain.setValueAtTime(0, now);
+    boomGain.gain.linearRampToValueAtTime(isHeart ? 0.6 : 0.4, now + 0.05);
+    boomGain.gain.exponentialRampToValueAtTime(0.01, now + 1.0);
+    
+    boomOsc.connect(boomGain);
+    boomGain.connect(masterGain);
+    boomOsc.start(now);
+    boomOsc.stop(now + 1.2);
+
+    // High frequency sizzle/sparkle noise using generated buffer
+    try {
+      const bufferSize = audioCtx.sampleRate * 0.6; // 0.6 seconds of noise
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = buffer;
+      
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      filter.Q.value = 1.5;
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(isHeart ? 0.15 : 0.08, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+      noiseSource.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noiseSource.start(now);
+      noiseSource.stop(now + 0.6);
+    } catch(e) {
+      // Fallback if buffer creation fails
+    }
+  }
+
+  function playWooshSound() {
+    if (!audioCtx || isMuted) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(150, now);
+    osc.frequency.exponentialRampToValueAtTime(450, now + 0.8);
+    
+    gainNode.gain.setValueAtTime(0, now);
+    gainNode.gain.linearRampToValueAtTime(0.12, now + 0.2);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+    
+    osc.connect(gainNode);
+    gainNode.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.8);
+  }
+
+  // --- Fireworks Engine ---
+  class Firework {
+    constructor(startX, startY, targetX, targetY, isHeart) {
+      this.x = startX;
+      this.y = startY;
+      this.startX = startX;
+      this.startY = startY;
+      this.targetX = targetX;
+      this.targetY = targetY;
+      this.isHeart = isHeart;
+      
+      const dx = targetX - startX;
+      const dy = targetY - startY;
+      this.distanceToTarget = Math.sqrt(dx * dx + dy * dy);
+      this.distanceTraveled = 0;
+      
+      this.angle = Math.atan2(dy, dx);
+      this.speed = this.isHeart ? 4.5 : 6;
+      this.acceleration = 1.015;
+      
+      this.coordinates = [];
+      this.coordinateCount = 3;
+      while (this.coordinateCount--) {
+        this.coordinates.push([this.x, this.y]);
+      }
+      this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      if (this.isHeart) {
+        this.color = `hsl(${340 + (Math.random() - 0.5) * 20}, 100%, 65%)`; // Pink/red tones for heart rocket
+      }
+      playWooshSound();
+    }
+
+    update(index) {
+      this.coordinates.pop();
+      this.coordinates.unshift([this.x, this.y]);
+      
+      this.speed *= this.acceleration;
+      
+      const vx = Math.cos(this.angle) * this.speed;
+      const vy = Math.sin(this.angle) * this.speed;
+      this.distanceTraveled = Math.sqrt(
+        Math.pow(this.x - this.startX, 2) + Math.pow(this.y - this.startY, 2)
+      );
+      
+      if (this.distanceTraveled >= this.distanceToTarget) {
+        explodeFirework(this.targetX, this.targetY, this.isHeart, this.color);
+        fireworksList.splice(index, 1);
+      } else {
+        this.x += vx;
+        this.y += vy;
+      }
+    }
+
+    draw(ctx) {
+      ctx.beginPath();
+      ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+      ctx.lineTo(this.x, this.y);
+      ctx.strokeStyle = this.color;
+      ctx.lineWidth = this.isHeart ? 3.5 : 2;
+      ctx.stroke();
+    }
+  }
+
+  class FireworkParticle {
+    constructor(x, y, vx, vy, color, isHeart, targetX, targetY) {
+      this.x = x;
+      this.y = y;
+      this.vx = vx;
+      this.vy = vy;
+      this.color = color;
+      
+      // If heart, we optionally target a specific position relative to heart center
+      this.isHeart = isHeart;
+      this.targetX = targetX;
+      this.targetY = targetY;
+      
+      this.coordinates = [];
+      this.coordinateCount = 5;
+      while (this.coordinateCount--) {
+        this.coordinates.push([this.x, this.y]);
+      }
+      
+      this.alpha = 1;
+      this.decay = isHeart ? 0.007 + Math.random() * 0.005 : 0.015 + Math.random() * 0.015;
+      this.gravity = isHeart ? 0.015 : 0.05; // Less gravity on heart particles so they float and hold shape longer
+      this.friction = isHeart ? 0.985 : 0.95;
+    }
+
+    update(index) {
+      this.coordinates.pop();
+      this.coordinates.unshift([this.x, this.y]);
+      
+      this.vx *= this.friction;
+      this.vy *= this.friction;
+      this.vy += this.gravity;
+      
+      this.x += this.vx;
+      this.y += this.vy;
+      
+      this.alpha -= this.decay;
+      if (this.alpha <= 0) {
+        particleList.splice(index, 1);
+      }
+    }
+
+    draw(ctx) {
+      ctx.beginPath();
+      ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+      ctx.lineTo(this.x, this.y);
+      ctx.strokeStyle = this.color.replace(')', `, ${this.alpha})`).replace('hsl', 'hsla');
+      ctx.lineWidth = this.isHeart ? 3 : 1.5;
+      ctx.stroke();
+    }
+  }
+
+  function explodeFirework(x, y, isHeart, rocketColor) {
+    playBoomSound(isHeart);
+    if (isHeart) {
+      // Generate a classic parametric heart shape:
+      // x = 16 * sin^3(t)
+      // y = 13 * cos(t) - 5 * cos(2t) - 2 * cos(3t) - cos(4t)
+      const particleCount = 200;
+      for (let i = 0; i < particleCount; i++) {
+        const t = (i / particleCount) * Math.PI * 2;
+        const heartX = 16 * Math.pow(Math.sin(t), 3);
+        const heartY = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        
+        // Scale and add some speed variation
+        const scale = 8.5; 
+        const vx = heartX * scale * 0.05 * (0.9 + Math.random() * 0.2);
+        const vy = heartY * scale * 0.05 * (0.9 + Math.random() * 0.2);
+        
+        const hue = 340 + (Math.random() - 0.5) * 30; // Soft red, deep pink, ruby sparkles
+        const color = `hsl(${hue}, 100%, 60%)`;
+        particleList.push(new FireworkParticle(x, y, vx, vy, color, true, heartX, heartY));
+      }
+    } else {
+      const particleCount = 70;
+      const hue = Math.random() * 360;
+      const color = `hsl(${hue}, 100%, 55%)`;
+      for (let i = 0; i < particleCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        particleList.push(new FireworkParticle(x, y, vx, vy, color, false));
+      }
+    }
+  }
+
+  function setupFireworksCanvas() {
+    fireworksCanvas.width = window.innerWidth;
+    fireworksCanvas.height = window.innerHeight;
+  }
+
+  function runFireworksLoop() {
+    if (!fireworksActive) return;
+    const ctx = fireworksCanvas.getContext('2d');
+    
+    // Semi-transparent clearing for beautiful trailing trails
+    ctx.globalCompositeOperation = 'hard-light';
+    ctx.fillStyle = 'rgba(5, 2, 12, 0.15)';
+    ctx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+    ctx.globalCompositeOperation = 'lighter';
+    
+    let i = fireworksList.length;
+    while (i--) {
+      fireworksList[i].draw(ctx);
+      fireworksList[i].update(i);
+    }
+    
+    i = particleList.length;
+    while (i--) {
+      particleList[i].draw(ctx);
+      particleList[i].update(i);
+    }
+    
+    fireworksAnimId = requestAnimationFrame(runFireworksLoop);
+  }
+
+  function launchRocket(isHeart) {
+    if (!fireworksActive) return;
+    const startX = Math.random() * fireworksCanvas.width * 0.6 + fireworksCanvas.width * 0.2;
+    const startY = fireworksCanvas.height;
+    
+    let targetX, targetY;
+    if (isHeart) {
+      targetX = fireworksCanvas.width / 2;
+      targetY = fireworksCanvas.height * 0.42;
+    } else {
+      targetX = Math.random() * fireworksCanvas.width * 0.7 + fireworksCanvas.width * 0.15;
+      targetY = Math.random() * fireworksCanvas.height * 0.35 + fireworksCanvas.height * 0.15;
+    }
+    fireworksList.push(new Firework(startX, startY, targetX, targetY, isHeart));
+  }
+
+  // --- Slideshow Controller ---
+  function startSlideshow() {
+    setupFireworksCanvas();
+    window.addEventListener('resize', setupFireworksCanvas);
+    
+    // Clear out any previous card elements
+    slideshowContainer.innerHTML = '';
+    finalHeartMessage.classList.remove('visible');
+    
+    // Build Polaroid Elements
+    const cards = [];
+    IMAGES.forEach((src, idx) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid-card init';
+      
+      // Random rotation and offset to make it look organic
+      const rotation = (Math.random() - 0.5) * 16;
+      card.style.setProperty('--rotation', `${rotation}deg`);
+      
+      // Random slide out directions
+      const flyX = (Math.random() > 0.5 ? 1 : -1) * (250 + Math.random() * 150);
+      const flyY = -200 - Math.random() * 200;
+      const flyRotate = (Math.random() - 0.5) * 60;
+      card.style.setProperty('--fly-x', `${flyX}px`);
+      card.style.setProperty('--fly-y', `${flyY}px`);
+      card.style.setProperty('--fly-rotate', `${flyRotate}deg`);
+      
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Birthday memories - ${idx + 1}`;
+      
+      const caption = document.createElement('div');
+      caption.className = 'polaroid-caption';
+      caption.textContent = CAPTIONS[idx % CAPTIONS.length];
+      
+      card.appendChild(img);
+      card.appendChild(caption);
+      slideshowContainer.appendChild(card);
+      cards.push(card);
+    });
+
+    // Make modal visible
+    slideshowModal.classList.remove('hidden');
+    
+    let currentIdx = 0;
+    
+    function showNext() {
+      if (currentIdx >= cards.length) {
+        // Transition to Fireworks section
+        startFireworksPhase();
+        return;
+      }
+      
+      const card = cards[currentIdx];
+      card.classList.remove('init');
+      card.classList.add('enter');
+      
+      slideshowTimeout = setTimeout(() => {
+        // Leave card
+        card.classList.remove('enter');
+        card.classList.add('leave');
+        
+        currentIdx++;
+        // Start next slide quickly
+        slideshowTimeout = setTimeout(showNext, 250);
+      }, 3000); // 3 seconds showing each polaroid
+    }
+    
+    // Trigger first slide
+    slideshowTimeout = setTimeout(showNext, 600);
+  }
+
+  function startFireworksPhase() {
+    fireworksActive = true;
+    fireworksList = [];
+    particleList = [];
+    runFireworksLoop();
+
+    // Initial blast of random fireworks
+    let burstCount = 0;
+    const interval = setInterval(() => {
+      if (!fireworksActive) {
+        clearInterval(interval);
+        return;
+      }
+      launchRocket(false);
+      burstCount++;
+      
+      if (burstCount >= 8) {
+        clearInterval(interval);
+        // After random fireworks, shoot the central heart firework!
+        setTimeout(() => {
+          if (!fireworksActive) return;
+          launchRocket(true);
+          
+          // Show beating heart overlay text shortly after explosion
+          setTimeout(() => {
+            if (!fireworksActive) return;
+            finalHeartMessage.classList.add('visible');
+            
+            // Loop heart explosions periodically to keep it beautiful
+            const heartLoop = setInterval(() => {
+              if (!fireworksActive) {
+                clearInterval(heartLoop);
+                return;
+              }
+              launchRocket(true);
+            }, 3000);
+          }, 1000);
+        }, 1800);
+      }
+    }, 900);
+  }
+
+  function stopSlideshowAndFireworks() {
+    clearTimeout(slideshowTimeout);
+    fireworksActive = false;
+    if (fireworksAnimId) cancelAnimationFrame(fireworksAnimId);
+    slideshowModal.classList.add('hidden');
+    finalHeartMessage.classList.remove('visible');
+    window.removeEventListener('resize', setupFireworksCanvas);
+    
+    // Clear canvas
+    const ctx = fireworksCanvas.getContext('2d');
+    ctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
   }
 
   function typewriter() {
@@ -328,18 +746,10 @@
   });
   muteBtn.addEventListener('click', toggleMute);
   galleryBtn.addEventListener('click', function() {
-    galleryGrid.innerHTML = '';
-    for (const src of IMAGES) {
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Birthday photo';
-      img.loading = 'lazy';
-      galleryGrid.appendChild(img);
-    }
-    galleryGrid.classList.add('open');
-    galleryBtn.textContent = '🎉 Enjoy the Memories! 🎉';
-    galleryBtn.style.opacity = '0.5';
-    galleryBtn.style.pointerEvents = 'none';
+    startSlideshow();
+  });
+  closeModalBtn.addEventListener('click', function() {
+    stopSlideshowAndFireworks();
   });
   window.addEventListener('resize', function() {
     const cc = document.getElementById('confettiCanvas');
